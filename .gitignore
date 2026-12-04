@@ -1,6 +1,9 @@
 # Local WiFi credentials (kept out of version control)
 **/secrets.h
 
+# Legacy v1 sketch kept locally only
+esp32_robot_controller/
+
 # Build and IDE artifacts
 build/
 .pio/

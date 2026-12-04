@@ -16,13 +16,12 @@ Firmware evolution for an ESP32-based autonomous/RC robot (DC drive motor with q
 
 ---
 
-## Repository Versions
+## Firmware Architecture (Two-Stage Workflow)
 
-| Folder | Version | Role & Key Changes | Documentation |
+| Folder | Role | What It Does | Documentation |
 |---|---|---|---|
-| `esp32_robot_controller/` | **v1** | Original single-loop micro-ROS serial baseline | Legacy sketch |
-| `esp32_robot_controller_v2/` | **v2** | Standalone WiFi + HTTP web app (`RC`, `Drive`, `Tune PID` tabs), direct hardware PWM (removed `MIN_PWM 140` cliff), linear feedforward + conditional-integration PI (`155.0 / 0.232 / 1.8 / 3.0`), calibrated `CM_PER_DEGREE` (`0.026907f`), fixed steering polarity (`90 - step * 10`), and kinematic `sqrt` deceleration braking | [v2 README](esp32_robot_controller_v2/README.md) |
-| `esp32_robot_controller_v3/` | **v3** | Dual-core FreeRTOS micro-ROS firmware for Jetson: Core 1 runs the 500 Hz motor/encoder/ultrasonic control loop and Core 0 runs micro-ROS serial (`RELIABLE` command QoS, `BEST_EFFORT` telemetry, 8-slot cross-core queue), plus mode-aware two-zone ultrasonic safety (`u 20` cruising, `u 6` / `u 0` tight parking) | [v3 README](esp32_robot_controller_v3/README.md) |
+| `esp32_robot_controller_v2/` | **Testing, Debugging & Calibration Model** | Standalone WiFi + phone web app (`RC`, `Drive`, `Tune PID` tabs) for live Target vs. Actual RPM plotting, direct hardware PWM, feedforward + conditional-integration PI tuning (`155.0 / 0.232 / 1.8 / 3.0`), wheel distance calibration (`CM_PER_DEGREE = 0.026907f`), steering polarity (`90 - step * 10`), and kinematic `sqrt` deceleration braking | [v2 README](esp32_robot_controller_v2/README.md) |
+| `esp32_robot_controller_v3/` | **Final Production Firmware (Jetson / ROS 2)** | Dual-core FreeRTOS micro-ROS controller using the tuned v2 constants: Core 1 runs the deterministic 500 Hz motor/encoder/ultrasonic control loop while Core 0 handles serial micro-ROS (`RELIABLE` command QoS, `BEST_EFFORT` telemetry, 8-slot cross-core command queue) and mode-aware two-zone ultrasonic safety (`u 20` cruising, `u 6` / `u 0` tight parking) | [v3 README](esp32_robot_controller_v3/README.md) |
 
 ---
 
