@@ -1,0 +1,16 @@
+# Local WiFi credentials (kept out of version control)
+**/secrets.h
+
+# Build and IDE artifacts
+build/
+.pio/
+.vscode/
+*.bin
+*.elf
+*.map
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+*~
+*.bak
